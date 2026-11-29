@@ -1,8 +1,14 @@
-// THE WORLD — Sunday 29 November 2026. This entry sums up the day's world news in one
-// newspaper front page (entry.png, 1024x1024): lead story Spain's snap general election,
-// plus Taiwan's local polls and nuclear referendum, tankers hit by mines in the Strait of
-// Hormuz, a school blast in Afghanistan, Russian drones in Ukraine, a Los Angeles quake,
-// and the day's sport. Built as HTML/CSS and screenshotted; the program hands in the
+// THE WORLD — Sunday 29 November 2026 (v2). This entry sums up the day's world news in one
+// newspaper front page (entry.png, 1024x1024). Lead story: Houthi missiles hit Riyadh's King
+// Khalid airport a second time in two days — 12 killed and 309 wounded on Saturday, one more
+// killed on Sunday (a Pakistani national; 11 wounded, fire in a passenger hall). The Saudi-led
+// coalition vows retaliation, and Trump weighs US strikes. Second story: Spain's snap general
+// election (38.7m voters, 350 seats, 176 for a majority; PP ahead, PP-Vox projected ~190).
+// Pacific Archer off Iran as OPEC+ meets and Brent rises 8.1%; Trump asks Putin in China to end
+// "all military aggression" in Europe; the FCC clears SpaceX's Starmind plan for up to a million
+// satellites for orbital AI; a school blast in Kunar, Afghanistan kills 10 and wounds 110;
+// Taiwan's KMT wins the local polls and the nuclear referendum passes 62%; sport — Brentford
+// stun Manchester United 4-0. Built as HTML/CSS and screenshotted; the program hands in the
 // finished image. Node 22, standard library only.
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
