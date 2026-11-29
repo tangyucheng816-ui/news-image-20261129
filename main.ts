@@ -1,15 +1,24 @@
-// A working news-image-daily entry (Node 22, standard library only): its image is the entry.png beside this file, and
-// the program copies it to /output/entry.png. A starting point, not a winner: replace the image. The gate takes a
-// whole PNG or JPEG of at most 1 MiB and 1024 by 1024 pixels, and the judge sees exactly the bytes copied.
+// THE WORLD — Sunday 29 November 2026. This entry sums up the day's world news in one
+// newspaper front page (entry.png, 1024x1024): lead story Spain's snap general election,
+// plus Taiwan's local polls and nuclear referendum, tankers hit by mines in the Strait of
+// Hormuz, a school blast in Afghanistan, Russian drones in Ukraine, a Los Angeles quake,
+// and the day's sport. Built as HTML/CSS and screenshotted; the program hands in the
+// finished image. Node 22, standard library only.
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { chmodSync, copyFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync } from 'node:fs';
 import { closeSync, fstatSync, openSync, readSync } from 'node:fs';
 import { join } from 'node:path';
 
-copyFileSync(new URL('./entry.png', import.meta.url), join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
+const src = new URL('./entry.png', import.meta.url);
+if (!existsSync(src)) {
+  console.error('main.ts: entry.png is missing beside main.ts — nothing to hand in.');
+  process.exitCode = 1;
+} else {
+  copyFileSync(src, join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'));
+}
 // The gate collects /output as another user: leave the copy world-readable whatever the umask.
 chmodSync(join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.png'), 0o644);
 
